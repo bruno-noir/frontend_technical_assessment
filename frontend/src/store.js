@@ -6,7 +6,7 @@ import {
     applyNodeChanges,
     applyEdgeChanges,
     MarkerType,
-  } from 'reactflow';
+} from 'reactflow';
 
 export const useStore = create((set, get) => ({
     nodes: [],
@@ -23,6 +23,14 @@ export const useStore = create((set, get) => ({
     addNode: (node) => {
         set({
             nodes: [...get().nodes, node]
+        });
+    },
+    deleteNode: (nodeId) => {
+        set({
+            nodes: get().nodes.filter((node) => node.id !== nodeId),
+            edges: get().edges.filter(
+                (edge) => edge.source !== nodeId && edge.target !== nodeId
+            )
         });
     },
     onNodesChange: (changes) => {
@@ -46,9 +54,8 @@ export const useStore = create((set, get) => ({
           if (node.id === nodeId) {
             node.data = { ...node.data, [fieldName]: fieldValue };
           }
-  
           return node;
         }),
       });
     },
-  }));
+}));
